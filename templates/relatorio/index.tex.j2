@@ -18,13 +18,12 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tikz}
+\usepackage{indentfirst}
 ((* endblock packages *))
 
 ((* block definitions *))
 ((( super() )))
 \definecolor{uporto}{HTML}{6B2C8A}
-% Marcador de trabalho por fazer (procurar "afazer" antes da entrega)
-\newcommand{\afazer}[1]{{\color{red}\small [A FAZER: #1]}}
 ((* endblock definitions *))
 
 ((* block commands *))
@@ -33,7 +32,7 @@
 \captionsetup{format=plain,labelfont=bf,font=small,aboveskip=6pt,belowskip=0pt}
 \graphicspath{{../}}
 \setlength{\parskip}{4pt}
-\setlength{\parindent}{0pt}
+\setlength{\parindent}{1em}
 \titleformat{\section}{\large\bfseries\color{uporto}}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
 \titlespacing*{\section}{0pt}{10pt}{4pt}
