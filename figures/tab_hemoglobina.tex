@@ -1,9 +1,19 @@
 \begin{table}[H]\centering\small
-\caption{Estrutura quaternária prevista para a hemoglobina ($\alpha_2\beta_2$). RMSD dos Cα (574 resíduos) após sobreposição global ao estado T (2HHB, desoxi) e ao estado R (1HHO, oxi); \emph{RMSD cadeia} é a média das quatro cadeias sobrepostas individualmente ao estado T. A última linha dá a diferença experimental entre os dois estados como escala de referência.}\label{tab:hemoglobina}
-\begin{tabular}{lccccc}\toprule
-Modelo & pLDDT & ipTM & RMSD cadeia (Å) & RMSD vs T (Å) & RMSD vs R (Å) \\\midrule
+\begingroup
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{5pt}
+\arrayrulecolor{tblborder}
+\begin{tabularx}{\linewidth}{>{\hsize=1.64\hsize\raggedright\arraybackslash}X >{\hsize=0.73\hsize\centering\arraybackslash}X >{\hsize=0.73\hsize\centering\arraybackslash}X >{\hsize=1.08\hsize\centering\arraybackslash}X >{\hsize=0.91\hsize\centering\arraybackslash}X >{\hsize=0.91\hsize\centering\arraybackslash}X}
+\hline
+\rowcolor{uporto}\thcell{Modelo} & \thcell{pLDDT} & \thcell{ipTM} & \thcell{RMSD cadeia (Å)} & \thcell{RMSD vs T (Å)} & \thcell{RMSD vs R (Å)} \\
+\hline
 AF2-Multimer & 96,2 & 0,93 & 0,54 & 1,63 & 1,01 \\
-AF3 (+4 HEM) & 94,8 & 0,88 & 0,28 & 0,43 & 2,51 \\
-\midrule
-1HHO (estado R, experimental) & -- & -- & -- & 2,35 & 0,00 \\
-\bottomrule\end{tabular}\end{table}
+\hline
+\rowcolor{altrow}AF3 (+4 HEM) & 94,8 & 0,88 & 0,28 & 0,43 & 2,51 \\
+\hline
+1HHO (estado R, exp.) & -- & -- & -- & 2,35 & 0,00 \\
+\hline
+\end{tabularx}
+\endgroup
+\caption{Estrutura quaternária da Hemoglobina ($\alpha_2\beta_2$) comparada aos estados T (desoxi) e R (oxi).}\label{tab:hemoglobina}
+\end{table}

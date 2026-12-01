@@ -1,11 +1,23 @@
 \begin{table}[H]\centering\small
-\caption{Previsões de cadeias isoladas comparadas com as estruturas experimentais (1UBQ; 2HHB). RMSD dos Cα após sobreposição; o \emph{núcleo} da ubiquitina exclui a cauda C-terminal flexível (resíduos 71--76). TM-score normalizado pelo comprimento da estrutura experimental.}\label{tab:monomeros}
-\begin{tabular}{llccccc}\toprule
-Proteína & Fonte & pLDDT & pTM & RMSD (Å) & RMSD núcleo (Å) & TM-score \\\midrule
+\begingroup
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{5pt}
+\arrayrulecolor{tblborder}
+\begin{tabularx}{\linewidth}{>{\hsize=1.40\hsize\centering\arraybackslash}X >{\hsize=0.86\hsize\centering\arraybackslash}X >{\hsize=0.75\hsize\centering\arraybackslash}X >{\hsize=0.75\hsize\centering\arraybackslash}X >{\hsize=0.97\hsize\centering\arraybackslash}X >{\hsize=1.30\hsize\centering\arraybackslash}X >{\hsize=0.97\hsize\centering\arraybackslash}X}
+\hline
+\rowcolor{uporto}\thcell{Proteína} & \thcell{Fonte} & \thcell{pLDDT} & \thcell{pTM} & \thcell{RMSD (Å)} & \thcell{RMSD núcleo (Å)} & \thcell{TM-score} \\
+\hline
 Ubiquitina & AF2 & 95,9 & 0,84 & 0,80 & 0,37 & 0,961 \\
-Ubiquitina & AF3 & 95,2 & 0,86 & 1,17 & 0,37 & 0,961 \\
+\hline
+\rowcolor{altrow}Ubiquitina & AF3 & 95,2 & 0,86 & 1,17 & 0,37 & 0,961 \\
+\hline
 Ubiquitina & AFDB & 93,6 & -- & 0,76 & 0,42 & 0,962 \\
-\midrule
-Hb α (isolada) & AFDB & 98,1 & -- & 0,29 & -- & 0,996 \\
-Hb β (isolada) & AFDB & 97,2 & -- & 0,49 & -- & 0,989 \\
-\bottomrule\end{tabular}\end{table}
+\hline
+\rowcolor{altrow}Hb $\alpha$ (isolada) & AFDB & 98,1 & -- & 0,29 & -- & 0,996 \\
+\hline
+Hb $\beta$ (isolada) & AFDB & 97,2 & -- & 0,49 & -- & 0,989 \\
+\hline
+\end{tabularx}
+\endgroup
+\caption{Previsões de cadeias isoladas comparadas com estruturas de raios-X (1UBQ e 2HHB). RMSD núcleo exclui a cauda C-terminal flexível (71--76).}\label{tab:monomeros}
+\end{table}

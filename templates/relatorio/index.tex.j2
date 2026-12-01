@@ -10,27 +10,35 @@
 ((( super() )))
 % --- Língua e tipografia -----------------------------------------------------
 \usepackage[portuguese]{babel}
-% Arial 10 (enunciado). Fallback: Liberation Sans (métricas iguais) / TeX Gyre Heros.
+% Arial 10 (enunciado). Fallback: Liberation Sans / TeX Gyre Heros / Arial do Windows via WSL.
 \IfFontExistsTF{Arial}{\setmainfont{Arial}}{%
-  \IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}}{\setmainfont{TeX Gyre Heros}}}
+  \IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}}{%
+    \IfFontExistsTF{TeX Gyre Heros}{\setmainfont{TeX Gyre Heros}}{%
+      \setmainfont{arial.ttf}[Path=/mnt/c/Windows/Fonts/,BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]}}}
 \usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tikz}
+\usepackage{colortbl}
+\usepackage{tabularx}
 ((* endblock packages *))
 
 ((* block definitions *))
 ((( super() )))
 \definecolor{uporto}{HTML}{6B2C8A}
+\definecolor{altrow}{HTML}{F9F8FA}
+\definecolor{tblborder}{HTML}{B9B0C8}
+\newcommand{\thcell}[1]{\centering\arraybackslash\textcolor{white}{\textbf{#1}}}
 % Marcador de trabalho por fazer (procurar "afazer" antes da entrega)
 \newcommand{\afazer}[1]{{\color{red}\small [A FAZER: #1]}}
 ((* endblock definitions *))
 
 ((* block commands *))
 ((( super() )))
-% Legendas visíveis (o template base do nbconvert esconde-as)
-\captionsetup{format=plain,labelfont=bf,font=small,aboveskip=6pt,belowskip=0pt}
+% Legendas visíveis e centradas (o template base do nbconvert esconde-as)
+\captionsetup{format=plain,justification=centering,labelfont=bf,font=small,aboveskip=6pt,belowskip=0pt}
+\renewcommand\tabularxcolumn[1]{m{#1}}
 \graphicspath{{../}}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
