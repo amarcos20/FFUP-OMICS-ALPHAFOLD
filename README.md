@@ -1,26 +1,23 @@
 # AlphaFold — Trabalho da UC Ómicas (2026/27)
 
-Trabalho de grupo (FCUP/FFUP) sobre o AlphaFold: relatório escrito e apresentação oral.
+Trabalho de grupo (FCUP/FFUP) sobre o AlphaFold: relatório escrito em Word e apresentação oral.
 Grupo: Afonso Marcos, Pedro Afonso, Artur Anselmo.
 
 **Apresentação:** https://amarcos20.github.io/FFUP-OMICS-ALPHAFOLD/
-(← → navegar · F ecrã inteiro · N notas do orador)
+(← → navegar · ecrã inteiro · nos slides 2 e 3, avance para revelar as animações)
 
 ## Conteúdo
 
 | Caminho | O quê |
 |---|---|
-| `relatorio.ipynb` | Fonte do relatório (texto + análise) |
-| `scripts/analise_af.py` | pLDDT, RMSD/Kabsch, TM-score, geometria do heme |
 | `data/af2`, `data/af3` | Resultados do ColabFold e do AlphaFold Server |
-| `figures/` | Figuras e tabelas geradas |
-| `apresentacao/` | Fontes do deck e `build_site.py` |
-| `docs/` | Site da apresentação (GitHub Pages, gerado) |
+| `figures/` | Figuras e tabelas do trabalho |
+| `Alphafold_omicas.pptx` | Fonte editável da apresentação |
+| `apresentacao/build_site.py` | Gera o site do Pages a partir do PDF e do PPTX |
+| `docs/` | Site da apresentação publicado no GitHub Pages |
 
-## Gerar
+## Gerar o site
 
 ```bash
-conda activate omicas
-./build.sh --execute               # relatório -> build/relatorio.pdf
-python apresentacao/build_site.py  # apresentação -> docs/
+python apresentacao/build_site.py Alphafold_omicas_pptx.pdf Alphafold_omicas.pptx
 ```
