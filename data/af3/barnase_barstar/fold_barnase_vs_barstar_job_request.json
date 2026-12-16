@@ -1,0 +1,27 @@
+[{
+ "name": "barnase_vs_barstar",
+ "modelSeeds": [
+  "1"
+ ],
+ "sequences": [
+  {
+   "proteinChain": {
+    "sequence": "AQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTSGFRNSDRILYSSDWLIYKTTDHYQTFTKIR",
+    "count": 1,
+    "useStructureTemplate": true,
+    "maxTemplateDate": "1990-01-01"
+   }
+  },
+  {
+   "proteinChain": {
+    "sequence": "KKAVINGEQIRSISDLHQTLKKELALPEYYGENLDALWDCLTGWVEYPLVLEWRQFEQSKQLTENGAESVLQVFREAKAEGCDITIILS",
+    "count": 1,
+    "useStructureTemplate": true,
+    "maxTemplateDate": "1990-01-01"
+   }
+  }
+ ],
+ "dialect": "alphafoldserver",
+ "version": 3
+}
+]

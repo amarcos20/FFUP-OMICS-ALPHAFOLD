@@ -3,21 +3,29 @@
 Trabalho de grupo (FCUP/FFUP) sobre o AlphaFold: relatório escrito em Word e apresentação oral.
 Grupo: Afonso Marcos, Pedro Afonso, Artur Anselmo.
 
-**Apresentação:** https://amarcos20.github.io/FFUP-OMICS-ALPHAFOLD/
-(← → navegar · ecrã inteiro · nos slides 2 e 3, avance para revelar as animações)
+**Apresentação e relatório:** https://amarcos20.github.io/FFUP-OMICS-ALPHAFOLD/
+(← → navegar nos slides · ecrã inteiro · o site é igual aos PDFs)
 
 ## Conteúdo
 
 | Caminho | O quê |
 |---|---|
-| `data/af2`, `data/af3` | Resultados do ColabFold e do AlphaFold Server |
+| `documentos/` | Apresentação, relatório e prompts em PDF (a fonte do site), apêndice SwissADME e `versoes-anteriores/` |
+| `referencias/` | Artigo do AlphaFold 3 |
+| `data/af2`, `data/af3` | Resultados do ColabFold e do AlphaFold Server (hemoglobina, ubiquitina, barnase-barstar) |
 | `figures/` | Figuras e tabelas do trabalho |
-| `Alphafold_omicas.pptx` | Fonte editável da apresentação |
-| `apresentacao/build_site.py` | Gera o site do Pages a partir do PDF e do PPTX |
-| `docs/` | Site da apresentação publicado no GitHub Pages |
+| `apresentacao/build_pages.py` | Gera o site do Pages a partir dos PDFs |
+| `docs/` | Site publicado no GitHub Pages (igual aos PDFs) |
 
 ## Gerar o site
 
+O site é gerado a partir dos PDFs, por isso é igual a eles. Depois de alterar um PDF em `documentos/`:
+
 ```bash
-python apresentacao/build_site.py Alphafold_omicas_pptx.pdf Alphafold_omicas.pptx
+python apresentacao/build_pages.py --out docs --title "AlphaFold: trabalho da UC Ómicas" \
+  --slides documentos/Apresentacao_AlphaFold_Omicas.pdf --slides-title "Apresentação" \
+  --doc documentos/Relatorio_AlphaFold_Omicas.pdf --doc-title "Relatório" \
+  --download documentos/Apresentacao_AlphaFold_Omicas.pdf --download documentos/Relatorio_AlphaFold_Omicas.pdf --download documentos/Prompts.pdf
 ```
+
+Requer `pdftoppm` e `pdfinfo` (poppler-utils).

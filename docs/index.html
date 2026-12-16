@@ -1,157 +1,24 @@
 <!doctype html>
-<html lang="pt">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Apresentação do trabalho da UC Ómicas sobre o AlphaFold.">
-<title>AlphaFold — UC Ómicas</title>
-<style>
-* { box-sizing: border-box; }
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #171322; }
-body { color: #fff; font-family: Arial, sans-serif; }
-#stage { position: fixed; inset: 0; display: grid; place-items: center; }
-#canvas { position: relative; width: min(100vw, 133.333vh); aspect-ratio: 4 / 3; overflow: hidden; }
-#slide-image { display: block; width: 100%; height: 100%; }
-#slide-image.fade-in { animation: fade-in 240ms ease-out; }
-#slide-two { position: absolute; inset: 0; overflow: hidden; display: none; }
-#slide-two.on { display: block; }
-#slide-three { position: absolute; inset: 0; overflow: hidden; display: none; pointer-events: none; }
-#slide-three.on { display: block; }
-.body-background { position: absolute; inset: 13.72% 0 0; background: #d9d2e9; }
-.reveal { position: absolute; display: block; object-fit: fill; }
-.reveal[hidden] { display: none; }
-.article { z-index: 1; }
-.article-cover { position: absolute; z-index: 2; background: #d9d2e9; }
-.john, .demis { z-index: 2; animation: fade-in 300ms ease-out; }
-.qr { z-index: 3; }
-.reveal-mask { position: absolute; z-index: 4; border-radius: 999px; background: #d9d2e9; pointer-events: none; transition: opacity 450ms ease; }
-.reveal-mask.shown { opacity: 0; }
-.page-number { position: absolute; right: 2.2%; bottom: 2.1%; color: #8c8790; font-size: clamp(12px, 1.4vw, 18px); }
-#controls { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 999px; background: rgb(23 19 34 / 82%); }
-button { border: 0; border-radius: 999px; padding: 9px 16px; background: #fff; color: #211b2c; font-size: 15px; cursor: pointer; }
-button:focus-visible { outline: 3px solid #d5b9ff; outline-offset: 2px; }
-#position { min-width: 62px; text-align: center; font-size: 14px; }
-#help { position: fixed; right: 12px; bottom: 14px; color: #fff; font-size: 12px; text-shadow: 0 1px 3px #000; }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-@media (max-width: 600px) { #help { display: none; } #controls { bottom: 8px; gap: 6px; } button { padding: 8px 12px; } }
-</style>
-</head>
-<body>
-<main id="stage" aria-label="Apresentação de slides">
-  <div id="canvas">
-    <img id="slide-image" src="slides/slide-01.png" alt="Slide 1 de 14">
-    <div id="slide-two" aria-hidden="true">
-      <div class="body-background"></div>
-      <div id="article-cover" class="article-cover" style="left:12.0296%;top:19.9151%;width:75.9408%;height:81.0849%" hidden></div>
-      <img id="reveal-article" class="reveal article" src="assets/slide2-article.png" alt="Artigo científico" style="left:12.0296%;top:19.9151%;width:75.9408%;height:81.0849%" hidden><img id="reveal-qr" class="reveal qr" src="assets/slide2-qr.png" alt="Código QR" style="left:19.2691%;top:14.1718%;width:61.4619%;height:81.9492%" hidden><img id="reveal-john" class="reveal john" src="assets/slide2-john.png" alt="John Jumper" style="left:-4.1324%;top:14.1720%;width:28.1108%;height:28.6585%" hidden><img id="reveal-demis" class="reveal demis" src="assets/slide2-demis.png" alt="Demis Hassabis" style="left:80.8512%;top:19.9150%;width:18.2029%;height:24.2706%" hidden>
-      <span class="page-number">2</span>
-    </div>
-    <div id="slide-three" aria-hidden="true"><div class="reveal-mask" data-step="1" aria-label="Therapeutic target identification" style="left:calc(4.1650% - 0.5%);top:calc(53.3578% - 0.5%);width:calc(28.3530% + 1%);height:calc(7.6640% + 1.3%)"></div><div class="reveal-mask" data-step="2" aria-label="Disease and pathogen research" style="left:calc(36.4362% - 0.5%);top:calc(53.5666% - 0.5%);width:calc(28.3530% + 1%);height:calc(7.2966% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Drug and vaccine acceleration" style="left:calc(69.2093% - 0.5%);top:calc(53.3581% - 0.5%);width:calc(27.2769% + 1%);height:calc(7.6640% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Antimicrobial resistance &amp; pandemic preparedness" style="left:calc(4.1656% - 0.5%);top:calc(64.0281% - 0.5%);width:calc(28.3530% + 1%);height:calc(6.6667% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Protein design" style="left:calc(36.6874% - 0.5%);top:calc(62.9907% - 0.5%);width:calc(28.3530% + 1%);height:calc(7.2966% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Evolutionary &amp; paleoproteomics" style="left:calc(69.2093% - 0.5%);top:calc(64.0283% - 0.5%);width:calc(27.2769% + 1%);height:calc(6.6667% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Agricultural improvement" style="left:calc(4.1656% - 0.5%);top:calc(73.0712% - 0.5%);width:calc(28.3530% + 1%);height:calc(7.2966% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Molecular complex modeling" style="left:calc(36.1486% - 0.5%);top:calc(73.0452% - 0.5%);width:calc(28.3530% + 1%);height:calc(7.6640% + 1.3%)"></div><div class="reveal-mask" data-step="3" aria-label="Plastic degradation" style="left:calc(69.3816% - 0.5%);top:calc(73.7015% - 0.5%);width:calc(27.8510% + 1%);height:calc(6.6667% + 1.3%)"></div></div>
-  </div>
-</main>
-<nav id="controls" aria-label="Controlos da apresentação">
-  <button id="previous" type="button" aria-label="Slide ou passo anterior">Anterior</button>
-  <span id="position" aria-live="polite">1 / 14</span>
-  <button id="next" type="button" aria-label="Slide ou passo seguinte">Seguinte</button>
-  <button id="fullscreen" type="button" aria-label="Alternar ecrã inteiro">Ecrã inteiro</button>
-</nav>
-<div id="help">← → navegar · Slides 2 e 3 têm elementos para revelar</div>
-<script>
-const total = 14;
-const page = document.getElementById('slide-image');
-const slideTwo = document.getElementById('slide-two');
-const slideThree = document.getElementById('slide-three');
-const revealMasks = [...slideThree.querySelectorAll('.reveal-mask')];
-const position = document.getElementById('position');
-const article = document.getElementById('reveal-article');
-const articleCover = document.getElementById('article-cover');
-const qr = document.getElementById('reveal-qr');
-const john = document.getElementById('reveal-john');
-const demis = document.getElementById('reveal-demis');
-let current = 0;
-let build = 0;
-
-function update() {
-  page.src = `slides/slide-${String(current + 1).padStart(2, '0')}.png`;
-  page.alt = `Slide ${current + 1} de ${total}`;
-  page.classList.remove('fade-in');
-  void page.offsetWidth;
-  page.classList.add('fade-in');
-  const isAnimatedSlide = current === 1;
-  const isTimelineSlide = current === 2;
-  slideTwo.classList.toggle('on', isAnimatedSlide);
-  slideTwo.setAttribute('aria-hidden', String(!isAnimatedSlide));
-  slideThree.classList.toggle('on', isTimelineSlide);
-  slideThree.setAttribute('aria-hidden', String(!isTimelineSlide));
-  revealMasks.forEach(mask => {
-    mask.classList.toggle('shown', isTimelineSlide && Number(mask.dataset.step) <= build);
-  });
-  article.hidden = !isAnimatedSlide || build === 0;
-  articleCover.hidden = !isAnimatedSlide || build !== 0;
-  qr.hidden = !isAnimatedSlide || build !== 0;
-  john.hidden = !isAnimatedSlide || build < 2;
-  demis.hidden = !isAnimatedSlide || build < 3;
-  position.textContent = `${current + 1} / ${total}` +
-    (isAnimatedSlide ? ` · ${build + 1}/4` :
-      isTimelineSlide ? ` · ${build + 1}/${Math.max(...revealMasks.map(mask => Number(mask.dataset.step))) + 1}` : '');
-  history.replaceState(null, '', `#${current + 1}`);
-}
-
-function advance(direction) {
-  const maxBuild = current === 1 ? 3 :
-    current === 2 ? Math.max(...revealMasks.map(mask => Number(mask.dataset.step))) : 0;
-  if ((current === 1 || current === 2) && direction > 0 && build < maxBuild) {
-    build += 1;
-  } else if ((current === 1 || current === 2) && direction < 0 && build > 0) {
-    build -= 1;
-  } else {
-    current = Math.max(0, Math.min(total - 1, current + direction));
-    if (current === 1 || current === 2) build = 0;
-  }
-  update();
-}
-
-document.getElementById('previous').addEventListener('click', () => advance(-1));
-document.getElementById('next').addEventListener('click', () => advance(1));
-document.getElementById('fullscreen').addEventListener('click', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
-});
-document.addEventListener('keydown', event => {
-  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(event.key)) {
-    event.preventDefault();
-    advance(1);
-  } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(event.key)) {
-    event.preventDefault();
-    advance(-1);
-  } else if (event.key === 'Home') {
-    current = 0;
-    update();
-  } else if (event.key === 'End') {
-    current = total - 1;
-    update();
-  }
-});
-document.getElementById('stage').addEventListener('click', event => {
-  if (event.target.closest('#controls')) return;
-  advance(event.clientX > innerWidth * 0.35 ? 1 : -1);
-});
-let touchStart = null;
-document.addEventListener('touchstart', event => {
-  touchStart = event.changedTouches[0].clientX;
-}, { passive: true });
-document.addEventListener('touchend', event => {
-  if (touchStart === null) return;
-  const distance = event.changedTouches[0].clientX - touchStart;
-  if (Math.abs(distance) > 40) advance(distance < 0 ? 1 : -1);
-  touchStart = null;
-}, { passive: true });
-const requested = Number(location.hash.slice(1));
-if (Number.isInteger(requested) && requested >= 1 && requested <= total) {
-  current = requested - 1;
-}
-update();
-</script>
-</body>
-</html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaFold: trabalho da UC Ómicas</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#12101a;color:#f3f1f7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#c9a8ff}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:0 0 12px}
+p.sub{color:#a9a3b8;margin:0 0 36px;line-height:1.5}
+.cards{display:grid;gap:14px}
+.card{display:block;padding:20px 22px;border:1px solid #2a2538;border-radius:10px;background:#181523;text-decoration:none;color:inherit}
+.card:hover,.card:focus-visible{border-color:#c9a8ff;outline:none}
+.card b{display:block;font-size:1.1rem;margin-bottom:4px}.card span{color:#a9a3b8;font-size:.92rem}
+h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a3b8;margin:36px 0 10px}
+ul.dl{list-style:none;padding:0;margin:0}ul.dl li{padding:8px 0;border-top:1px solid #2a2538}
+footer{margin-top:48px;color:#6f6a80;font-size:.8rem}
+</style></head><body><div class="wrap">
+<h1>AlphaFold: trabalho da UC Ómicas</h1><p class="sub">Apresentação e relatório do grupo (Afonso Marcos, Artur Anselmo, Pedro Afonso). FCUP / FFUP, Ómicas 2026/2027.</p>
+<div class="cards"><a class="card" href="apresentacao/"><b>Apresentação</b><span>17 slides, iguais ao PDF</span></a><a class="card" href="documento/"><b>Relatório</b><span>7 páginas, iguais ao PDF</span></a></div>
+<h2>Descarregar</h2><ul class="dl"><li><a href="downloads/Apresentacao_AlphaFold_Omicas.pdf">Apresentacao_AlphaFold_Omicas.pdf</a></li>
+<li><a href="downloads/Relatorio_AlphaFold_Omicas.pdf">Relatorio_AlphaFold_Omicas.pdf</a></li>
+<li><a href="downloads/Prompts.pdf">Prompts.pdf</a></li></ul>
+<footer> Este site é gerado a partir dos PDFs: o que vês aqui é o que está nos PDFs.</footer>
+</div></body></html>
